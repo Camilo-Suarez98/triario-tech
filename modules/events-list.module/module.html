@@ -1,0 +1,64 @@
+<div class="events-module">
+  {% set rows = hubdb_table_rows(134221395) %}
+  {% set today_ts = (local_dt|unixtimestamp / 1000)|round(0, 'floor') %}
+  {% if rows|length > 0 %}
+    {% set upcoming_events = [] %}
+    {% set unique_locations = [] %}
+    
+    {% for row in rows %}
+      {% set event_ts = (row['5'] / 1000)|round(0, 'floor') %}
+      {% if event_ts >= today_ts %}
+        {% do upcoming_events.append(row) %}
+        {% set location = row['3'].label %}
+        {% if location not in unique_locations %}
+          {% do unique_locations.append(location) %}
+        {% endif %}
+      {% endif %}
+    {% endfor %}
+    
+    {% if upcoming_events|length > 0 %}
+
+      <div class="filter-container">
+        <span class="filter-label">Filter by Location:</span>
+        <div class="filter-buttons">
+          <button class="filter-btn active" data-location="all">All Locations</button>
+          {% for location in unique_locations %}
+            <button class="filter-btn" data-location="{{ location }}">{{ location }}</button>
+          {% endfor %}
+        </div>
+      </div>
+      
+      <div class="month-group">
+        <h2 class="month-header">Upcoming Events</h2>
+        <div class="events-list">
+          {% for event in upcoming_events %}
+            {% set name = event['1'] %}
+            {% set location = event['3'].label %}
+            {% set description = event['4'] %}
+            {% set date_ms = event['5'] %}
+            {% set link = event['6'] %}
+            
+            <div class="event-item" data-location="{{ location }}">
+              <h3 class="event-name">{{ name }}</h3>
+              <div class="event-meta">
+                <span class="event-date">{{ date_ms|datetimeformat("%B %d, %Y") }}</span>
+                <span class="event-location">{{ location }}</span>
+              </div>
+              <p class="event-description">{{ description|truncate(150, true, "...") }}</p>
+              <a href="{{ link }}" target="_blank" class="event-link">Register Now</a>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+      
+      <div class="no-events hidden" id="noEventsMessage">
+        <p>No events found for the selected location.</p>
+      </div>
+      
+    {% else %}
+      <p class="no-events">No upcoming events available.</p>
+    {% endif %}
+  {% else %}
+    <p class="no-events">No events found.</p>
+  {% endif %}
+</div>

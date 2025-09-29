@@ -1,0 +1,75 @@
+<link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css"
+/>
+<script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+
+<div class="hero-slider">
+  <div class="swiper">
+    <div class="swiper-wrapper">
+      {% for item in module.slide %}
+        <div class="swiper-slide hero-slider__slide hero-slider__slide--{{ item.text_alignment }}">
+          <div class="hero-slider__background">
+            {% if item.background_image.src %}
+              {% set sizeAttrs = 'width="{{ item.background_image.width|escape_attr }}" height="{{ item.background_image.height|escape_attr }}"' %}
+              {% if item.background_image.size_type == 'auto' %}
+                {% set sizeAttrs = 'width="{{ item.background_image.width|escape_attr }}" height="{{ item.background_image.height|escape_attr }}" style="max-width: 100%; height: auto;"' %}
+              {% elif item.background_image.size_type == 'auto_custom_max' %}
+                {% set sizeAttrs = 'width="{{ item.background_image.max_width|escape_attr }}" height="{{ item.background_image.max_height|escape_attr }}" style="max-width: 100%; height: auto;"' %}
+              {% endif %}
+              {% set loadingAttr = item.background_image.loading != 'disabled' ? 'loading="{{ item.background_image.loading|escape_attr }}"' : '' %}
+              
+              <img 
+                src="{{ item.background_image.src|escape_url }}" 
+                alt="{{ item.background_image.alt|escape_attr }}" 
+                {{ loadingAttr }} {{ sizeAttrs }}
+                class="hero-slider__background-image"
+              >
+            {% elif item.background_video.player_id %}
+              {% set max_width = item.background_video.size_type == 'auto_custom_max' ? item.background_video.max_width : item.background_video.width %}
+              {% set max_height = item.background_video.size_type == 'auto_custom_max' ? item.background_video.max_height : item.background_video.height %}
+              {% video_player "embed_player"
+                player_id={{ item.background_video.player_id }}
+                type={{ item.background_video.player_type || 'scriptV4' }}
+                full_width={{ item.background_video.size_type == 'auto_full_width' }},
+                conversion_asset={{ item.background_video.conversion_asset|tojson|safe }}
+                autoplay={{ item.background_video.autoplay }}
+                hidden_controls={{ item.background_video.hide_controls }}
+                loop={{ item.background_video.loop_video }}
+                muted={{ item.background_video.mute_by_default }}
+              %}
+            {% endif %}
+          </div>
+
+          <!-- Overlay -->
+          {% if item.overlay_color.color or item.overlay_opacity %}
+            <div class="hero-slider__overlay" style="background-color: {{ item.overlay_color.color }}; opacity: {{ item.overlay_opacity }};"></div>
+          {% endif %}
+
+          <div class="hero-slider__content">
+            <div class="hero-slider__text">
+              <div class="hero-slider__title">
+                {% inline_rich_text field="richtext_title_field" value="{{ item.richtext_title_field }}" %}
+              </div>
+              <div class="hero-slider__subtitle">
+                {% inline_rich_text field="richtext_subtitle_field" value="{{ item.richtext_subtitle_field }}" %}
+              </div>
+            </div>
+
+            {% if item.show_cta_field %}
+              <div class="hero-slider__cta">
+                {% cta guid="{{ item.cta_field }}" %}
+              </div>
+            {% endif %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <div class="swiper-button-next"></div>
+    <div class="swiper-button-prev"></div>
+
+
+    <div class="swiper-pagination"></div>
+  </div>
+</div>

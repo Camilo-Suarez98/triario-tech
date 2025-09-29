@@ -1,0 +1,192 @@
+.events-module {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+.filter-container {
+  margin-bottom: 30px;
+  padding: 20px;
+  background: #f8f9fa;
+  border-radius: 8px;
+}
+
+.filter-label {
+  font-weight: 600;
+  margin-bottom: 10px;
+  display: block;
+  color: #333;
+}
+
+.filter-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.filter-btn {
+  padding: 8px 16px;
+  border: 2px solid #007bff;
+  background: white;
+  color: #007bff;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+.filter-btn:hover {
+  background: #e7f3ff;
+}
+
+.filter-btn.active {
+  background: #007bff;
+  color: white;
+}
+
+.month-group {
+  margin-bottom: 40px;
+  border: 1px solid #e0e0e0;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.month-header {
+  background: linear-gradient(135deg, #007bff, #0056b3);
+  color: white;
+  padding: 15px 20px;
+  font-size: 1.3em;
+  font-weight: 600;
+  margin: 0;
+}
+
+.events-list {
+  padding: 0;
+}
+
+.event-item {
+  padding: 20px;
+  border-bottom: 1px solid #f0f0f0;
+  transition: all 0.3s ease;
+}
+
+.event-item:last-child {
+  border-bottom: none;
+}
+
+.event-item:hover {
+  background-color: #e7f3ff;
+}
+
+.event-name {
+  font-size: 1.2em;
+  font-weight: 600;
+  color: #333;
+  margin: 0 0 8px 0;
+}
+
+.event-meta {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.event-date {
+  color: #007bff;
+  font-weight: 500;
+  font-size: 0.9em;
+}
+
+.event-location {
+  color: #666;
+  font-size: 0.9em;
+}
+
+.event-location::before {
+  content: "📍 ";
+}
+
+.event-description {
+  color: #555;
+  line-height: 1.5;
+  margin-bottom: 15px;
+}
+
+.event-link {
+  display: inline-block;
+  padding: 10px 20px;
+  background: #007bff;
+  color: #fff !important;
+  text-decoration: none;
+  border-radius: 5px;
+  font-weight: 500;
+  transition: background-color 0.3s ease;
+}
+
+.event-link:hover {
+  background: #e7f3ff;
+  text-decoration: none !important;
+  color: #007bff !important;
+}
+
+.no-events {
+  text-align: center;
+  padding: 40px 20px;
+  color: #666;
+  font-size: 1.1em;
+  background: #f8f9fa;
+  border-radius: 8px;
+  border: 2px dashed #ddd;
+  margin: 0;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.fade-in {
+  animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+  from { 
+    opacity: 0; 
+    transform: translateY(10px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
+}
+
+@media (max-width: 768px) {
+  .events-module {
+    padding: 15px;
+  }
+  
+  .filter-container {
+    padding: 15px;
+  }
+  
+  .filter-buttons {
+    justify-content: center;
+  }
+  
+  .event-meta {
+    flex-direction: column;
+    gap: 5px;
+  }
+  
+  .event-item {
+    padding: 15px;
+  }
+  
+  .month-header {
+    padding: 12px 15px;
+    font-size: 1.1em;
+  }
+}

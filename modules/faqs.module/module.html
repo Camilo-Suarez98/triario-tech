@@ -1,0 +1,33 @@
+<div class="faq-module">
+  <div class="faq-container">
+    <h2 class="faq-title">Frequently Asked Questions</h2>
+    {% if module.faq_items %}
+      <div class="faq-list">
+        {% for item in module.faq_items %}
+          <div class="faq-item" id="faq-{{ loop.index }}">
+            <button 
+              class="faq-question" 
+              aria-expanded="false" 
+              aria-controls="answer-{{ loop.index }}"
+              id="question-{{ loop.index }}">
+              <span>{{ item.question }}</span>
+            </button>
+            <div 
+              class="faq-answer" 
+              id="answer-{{ loop.index }}" 
+              role="region" 
+              aria-labelledby="question-{{ loop.index }}">
+              <div class="faq-answer-content">
+                <p>
+                  {{ item.answer }}
+                </p>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="faq-empty-state">No FAQ items available. Please add some questions and answers.</p>
+    {% endif %}
+  </div>
+</div>

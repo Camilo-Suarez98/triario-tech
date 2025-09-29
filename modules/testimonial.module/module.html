@@ -1,0 +1,24 @@
+<div class="testimonials-module">
+  <div class="testimonials-container">
+    <h2 class="testimonials-title">
+      {{ module.section_title or "What Our Clients Say" }}
+    </h2>
+
+    {% if module.testimonials %}
+      <div class="testimonials-list">
+        {% for testimonial in module.testimonials %}
+          <div class="testimonial-item">
+
+            <blockquote class="testimonial-quote">
+              "{{ testimonial.quote }}"
+            </blockquote>
+            <p class="testimonial-name">{{ testimonial.person_name }}</p>
+            <p class="testimonial-role">{{ testimonial.role }}</p>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="testimonials-empty">No testimonials yet. Add some in the editor!</p>
+    {% endif %}
+  </div>
+</div>
