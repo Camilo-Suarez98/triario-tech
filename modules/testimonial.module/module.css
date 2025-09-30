@@ -21,7 +21,7 @@
   background: #fff;
   border-radius: 12px;
   padding: 20px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
 .testimonial-quote {
@@ -45,4 +45,44 @@
   border-radius: 5px !important;
   padding: 10px 20px !important;
   font-size: 18px !important;
+}
+
+.hsfc-TextInput,
+.hsfc-TextareaInput {
+  border: 1px solid #ccc !important;
+  border-radius: 5px !important;
+  padding: 10px !important;
+  font-size: 16px !important;
+}
+
+@media (max-width: 768px) {
+  .testimonials-title {
+    font-size: 1.3rem !important;
+  }
+
+  .testimonial-quote {
+    padding: 5px !important;
+    margin-inline: 0px !important;
+  }
+
+  .testimonial-role {
+    margin-bottom: 0 !important;
+  }
+
+  .hsfc-Step__Content {
+    padding: 25px !important;
+  }
+
+  .hsfc-RichText p {
+    margin-bottom: 0 !important;
+    font-size: 1.3rem !important;
+  }
+
+  #hs_form_target_widget_1759111718392-2288249306382 {
+    margin-bottom: 0 !important;
+  }
+
+  .hsfc-NavigationRow {
+    margin-top: 15px !important;
+  }
 }
